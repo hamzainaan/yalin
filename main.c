@@ -41,7 +41,9 @@ int Go(int tm, int in, int mg, int mt, int dp, int nl) { return t0 = Ti(), Nl = 
 int I(char *k) { return strstr(l, k) && sscanf(strstr(l, k) + strlen(k), "%d", &t) > 0 ? t : 0; }
 int Cl(int v, int m) { return v < 1 ? 1 : v > m ? m : v; }
 int Bk(FILE *f, int k) { return f && fgets(ln, 999, f) ? (!strncmp(ln, bk, strlen(bk)) && sscanf(ln + strlen(bk), "%8s", tk) > 0 && !(((r = r * 6364136223846793005 + 1) >> 33) % ++k) && strcpy(w, tk), Bk(f, k)) : f && fclose(f); }
-char *Fb(char *s, int x) { return *s > 32 ? Fb(s + 1, x > 127 ? (B[130] |= *s == 75 ? 1 : *s == 81 ? 2 : *s == 107 ? 4 : *s == 113 ? 8 : 0, x) : *s == 47 ? x - 24 : *s < 58 ? x + *s - 48 : (B[x] = strchr(pc, *s | 32) - pc | (*s > 96) << 3, B[x] % 8 == 6 && (B[132 + (*s > 96)] = x), x + 1)) : s; }
+int Rf(int x, int d) { return B[x] == (4 | x / 112 << 3) || (x + d) & 8 ? x % 8 : Rf(x + d, d); }
+int Cf(int b, int x, int i) { return i = x < B[132 + b] % 8, B[134 + i] = x, B[130] |= 1 << i << b * 2; }
+char *Fb(char *s, int x) { return *s > 32 ? Fb(s + 1, x > 127 ? (*s > 64 && Cf(*s / 96, (*s | 32) == 107 ? Rf(*s / 96 * 112 + 7, -1) : (*s | 32) == 113 ? Rf(*s / 96 * 112, 1) : (*s | 32) - 97 & 7, 0), x) : *s == 47 ? x - 24 : *s < 58 ? x + *s - 48 : (B[x] = strchr(pc, *s | 32) - pc | (*s > 96) << 3, B[x] % 8 == 6 && (B[132 + (*s > 96)] = x), x + 1)) : s; }
 int F(char *s) { return memset(B, 0, 136), B[129] = 8, s = Fb(s, 112), B[128] = s[1] == 98, s = Fb(s + 3, 999), s[1] > 96 && (B[129] = s[1] - 97 + (s[2] - 49) * 16); }
 int Mp(char *s) { return *s == 32 ? (Rh[gc++] = H(B, 0, 0), M(B, s[1] - 97 + (s[2] - 49) * 16 | s[3] - 97 + (s[4] - 49) * 16 << 7 | (s[5] > 96 ? strchr(pc, s[5]) - pc : 0) << 14), Mp(s + 5 + (s[5] > 96))) : 0; }
 int Po(char *s) { return F(s ? s + 4 : "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - "), ob = !s, *bk = gc = 0, (s = strstr(l, "moves")) && (sscanf(s + 5, " %9997[^\r\n]", bk) > 0 && strcat(bk, " "), Mp(s + 5)); }
